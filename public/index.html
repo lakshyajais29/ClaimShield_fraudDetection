@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>ClaimShield ML</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400,900&f[]=satoshi@700,500,400&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ── Top Navbar ──────────────────────────────── -->
+    <nav class="top-navbar">
+      <div class="nav-left">
+        <div class="logo-icon"><i data-lucide="shield"></i></div>
+        <div class="nav-logo-text">ClaimShield</div>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-link active" data-view="home" onclick="App.nav('home')">Home</div>
+        <div class="nav-link" data-view="new-claim" onclick="App.nav('new-claim')">New Claim</div>
+        <div class="nav-link" data-view="dashboard" onclick="App.nav('dashboard')">Dashboard</div>
+        <div class="nav-link" data-view="live-monitoring" onclick="App.nav('live-monitoring')">Live Monitor</div>
+        <div class="nav-link" data-view="analytics" onclick="App.nav('analytics')">Analytics</div>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-bell"><i data-lucide="bell"></i><span class="bell-dot"></span></div>
+        <div class="nav-avatar">LJ</div>
+        <button class="btn btn-outline-indigo btn-sm">Sign in</button>
+      </div>
+    </nav>
+
+    <!-- ── Main App Container ──────────────────────── -->
+    <main class="main">
+
+      <!-- ── Home View (Hero) ──────────────────────── -->
+      <div class="view active" id="view-home">
+        <div class="hero-container">
+          <div class="hero-grid">
+
+            <div class="hero-left">
+              <div class="eyebrow">Insurance fraud detection — built for investigators</div>
+              <h1 class="hero-title">
+                Flag fraud before<br>
+                it reaches <span class="highlight">payment.</span>
+              </h1>
+              <p class="hero-subtitle">ClaimShield analyzes claims, transactions, and incident narratives using ML
+                models trained on 74 behavioral signals.</p>
+
+              <div class="hero-ctas">
+                <button class="btn btn-primary" onclick="App.nav('new-claim')">Analyze a Claim</button>
+                <button class="btn btn-ghost" onclick="App.nav('dashboard')">View Dashboard &rarr;</button>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="terminal-card"
+                style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,0.5)">
+                <div style="display:flex;gap:8px;margin-bottom:16px">
+                  <div style="width:10px;height:10px;border-radius:50%;background:#E5484D"></div>
+                  <div style="width:10px;height:10px;border-radius:50%;background:#F0A030"></div>
+                  <div style="width:10px;height:10px;border-radius:50%;background:#3DD68C"></div>
+                </div>
+                <div class="muted">> Analyzing claim: CLM-9942A</div>
+                <div class="muted">> Fetching telemetry and metadata... OK</div>
+                <div><span class="warn">[WARN]</span> Velocity threshold exceeded</div>
+                <div><span class="alert">[ALERT]</span> IP Geolocation mismatch (Expected: NY, Actual: RU)</div>
+                <div><span class="info">[INFO]</span> Image forensics passed. No synthetic manipulation.</div>
+                <div style="margin-top:16px;" class="muted">> Running ensemble models</div>
+                <div style="display:flex;justify-content:space-between"><span>XGBoost Confidence</span><span
+                    class="value">0.94</span></div>
+                <div style="display:flex;justify-content:space-between"><span>Neural Net Confidence</span><span
+                    class="value">0.91</span></div>
+                <div style="display:flex;justify-content:space-between"><span>Rand Forest Confidence</span><span
+                    class="warn">0.88</span></div>
+                <div class="final">
+                  <span class="muted">Final Decision:</span> <span class="alert">[REJECT - FLAGGED FOR REVIEW]</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="stats-row" style="display:flex;gap:48px;align-items:center;margin-top:24px">
+            <div class="stat-inline-item">
+              <div class="stat-value">94.7%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-inline-item">
+              <div class="stat-value">1,000+</div>
+              <div class="stat-label">Claims</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-inline-item">
+              <div class="stat-value">247</div>
+              <div class="stat-label">Frauds</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-inline-item">
+              <div class="stat-value">&lt;2s</div>
+              <div class="stat-label">Per claim</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Dashboard View ──────────────────────── -->
+      <div class="view" id="view-dashboard"
+        style="flex-direction:column;gap:24px;padding:32px;overflow-y:auto;max-width:1200px;margin:0 auto;width:100%">
+
+        <!-- Metrics -->
+        <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:16px;">
+          <div style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;padding:20px">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">Total Claims</div>
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--text-primary)"
+              id="dash-tot-claims">—</div>
+          </div>
+          <div style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;padding:20px">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">Fraud Detected</div>
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--text-primary)"
+              id="dash-fraud">—</div>
+          </div>
+          <div style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;padding:20px">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">Auto-Approved</div>
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--text-primary)"
+              id="dash-approved">—</div>
+          </div>
+          <div style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;padding:20px">
+            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">Avg Response Time</div>
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--text-primary)">1.2s
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;height:320px">
+          <div class="chart-card"
+            style="padding:24px;background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;display:flex;flex-direction:column">
+            <div class="section-label" style="margin-bottom:16px">RISK DISTRIBUTION</div>
+            <div style="flex:1;position:relative"><canvas id="dash-donut"></canvas></div>
+          </div>
+          <div class="chart-card"
+            style="padding:24px;background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px;display:flex;flex-direction:column">
+            <div class="section-label" style="margin-bottom:16px">PREDICTION VS ACTUAL FRAUD</div>
+            <div style="flex:1;position:relative"><canvas id="dash-bar"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Recent Claims Table -->
+        <div class="chart-card"
+          style="padding:24px;background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <div class="section-label" style="margin:0">Recent Claims</div>
+            <div class="search-mini" style="margin:0;width:250px">
+              <span style="color:var(--t3);font-size:12px">🔍</span>
+              <input type="text" id="dash-search" placeholder="Search claims..." />
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table style="width:100%;text-align:left;border-collapse:collapse;min-width:700px">
+              <thead>
+                <tr
+                  style="border-bottom:1px solid var(--border);color:var(--t2);font-size:11px;font-family:var(--mono);letter-spacing:1px">
+                  <th style="padding:12px 16px;font-weight:600">STATUS</th>
+                  <th style="padding:12px 16px;font-weight:600">CLAIMANT</th>
+                  <th style="padding:12px 16px;font-weight:600">AMOUNT</th>
+                  <th style="padding:12px 16px;font-weight:600">DATE</th>
+                  <th style="padding:12px 16px;font-weight:600;text-align:right">ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-claims">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Claim Detail View (Legacy) ──────────── -->
+      <div class="view" id="view-claim-detail">
+        <!-- Claim List -->
+        <div class="claim-list-panel">
+          <div class="panel-header">
+            <div class="panel-header-top">
+              <div class="panel-title">All Claims</div>
+              <div class="badge-count" id="list-count">—</div>
+            </div>
+            <div class="search-mini">
+              <span style="color:var(--t3);font-size:12px">🔍</span>
+              <input type="text" id="list-search" placeholder="Search by name or ID..." />
+            </div>
+            <div class="filter-pills">
+              <div class="pill on" data-f="ALL">ALL</div>
+              <div class="pill" data-f="CRITICAL">CRIT</div>
+              <div class="pill" data-f="HIGH">HIGH</div>
+              <div class="pill" data-f="MEDIUM">MED</div>
+              <div class="pill" data-f="LOW">LOW</div>
+            </div>
+          </div>
+          <div class="claims-scroll" id="claims-list"></div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div id="detail-panel">
+
+          <!-- Empty state -->
+          <div class="empty-detail" id="empty-state">
+            <div class="ed-icon">🛡️</div>
+            <p>Select a claim to inspect</p>
+          </div>
+
+          <!-- Loaded detail -->
+          <div class="detail-panel" id="claim-detail">
+
+            <div style="margin-bottom:16px">
+              <button class="btn btn-ghost btn-sm" onclick="App.nav('dashboard')">← Back to Dashboard</button>
+            </div>
+
+            <div class="detail-header">
+              <div class="dh-left">
+                <div class="dh-name" id="dh-name">—</div>
+                <div class="dh-meta" id="dh-meta">—</div>
+              </div>
+              <div class="dh-right">
+                <div class="dh-score" id="dh-score">—</div>
+                <div id="dh-badge"></div>
+              </div>
+            </div>
+
+            <div class="tabs-nav">
+              <div class="tab active" data-tab="overview">Overview</div>
+              <div class="tab" data-tab="shap">SHAP</div>
+              <div class="tab" data-tab="behavior">Behavior</div>
+              <div class="tab" data-tab="transactions">Transactions</div>
+              <div class="tab" data-tab="image">Image AI</div>
+              <div class="tab" data-tab="report">Report</div>
+            </div>
+
+            <div class="tab-content">
+
+              <!-- OVERVIEW -->
+              <div class="tab-pane active" id="pane-overview">
+                <div class="overview-grid">
+                  <div>
+                    <div class="gauge-container">
+                      <svg width="180" height="105" viewBox="0 0 180 105">
+                        <path d="M15 90 A75 75 0 0 1 165 90" fill="none" stroke="#1a1d2e" stroke-width="13"
+                          stroke-linecap="round" />
+                        <path id="gauge-arc" d="M15 90 A75 75 0 0 1 165 90" fill="none" stroke="#e63946"
+                          stroke-width="13" stroke-linecap="round" stroke-dasharray="0 236" />
+                        <text id="gauge-val" x="90" y="78" text-anchor="middle" fill="#e63946" font-size="26"
+                          font-weight="800" font-family="JetBrains Mono">0%</text>
+                        <text x="90" y="94" text-anchor="middle" fill="#3d4466" font-size="10" font-family="Inter">Fraud
+                          Probability</text>
+                      </svg>
+                    </div>
+                    <div class="model-bars">
+                      <div class="section-label">3-MODEL ENSEMBLE</div>
+                      <div class="bar-row">
+                        <span class="bar-label">XGBoost</span>
+                        <div class="bar-track">
+                          <div class="bar-fill" id="bar-xgb" style="width:0%;background:var(--red)"></div>
+                        </div>
+                        <span class="bar-val" id="val-xgb" style="color:var(--red)">—</span>
+                      </div>
+                      <div class="bar-row">
+                        <span class="bar-label">Neural Net</span>
+                        <div class="bar-track">
+                          <div class="bar-fill" id="bar-nn" style="width:0%;background:var(--amber)"></div>
+                        </div>
+                        <span class="bar-val" id="val-nn" style="color:var(--amber)">—</span>
+                      </div>
+                      <div class="bar-row">
+                        <span class="bar-label">Rand Forest</span>
+                        <div class="bar-track">
+                          <div class="bar-fill" id="bar-rf" style="width:0%;background:var(--blue)"></div>
+                        </div>
+                        <span class="bar-val" id="val-rf" style="color:var(--blue)">—</span>
+                      </div>
+                    </div>
+                    <div class="extra-cards">
+                      <div class="extra-card">
+                        <div class="ec-label">TRUST SCORE</div>
+                        <div class="ec-val" id="ec-trust">—</div>
+                      </div>
+                      <div class="extra-card">
+                        <div class="ec-label">IMG MATCH</div>
+                        <div class="ec-val" id="ec-img">—</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ov-right">
+                    <div class="section-label">CLAIM DETAILS</div>
+                    <div id="ov-details"></div>
+                    <div class="section-label" style="margin-top:16px">CLAIMANT'S STORY</div>
+                    <div class="story-card" id="ov-story"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SHAP -->
+              <div class="tab-pane" id="pane-shap">
+                <div class="section-label">WHY WAS THIS FLAGGED? — TOP SHAP DRIVERS</div>
+                <div id="shap-rows"></div>
+                <div style="margin-top:20px">
+                  <div class="section-label">FRAUD DNA RADAR</div>
+                  <div class="radar-wrap"><canvas id="shap-radar"></canvas></div>
+                </div>
+              </div>
+
+              <!-- BEHAVIOR -->
+              <div class="tab-pane" id="pane-behavior">
+                <div class="behavior-grid">
+                  <div class="radar-card">
+                    <div class="section-label">BEHAVIORAL RISK AXES</div>
+                    <div class="radar-wrap"><canvas id="behavior-radar"></canvas></div>
+                  </div>
+                  <div>
+                    <div class="radar-card">
+                      <div class="section-label">TRUST SCORE</div>
+                      <div class="trust-big" id="trust-big">—</div>
+                      <div class="trust-label">BEHAVIORAL TRUST INDEX</div>
+                    </div>
+                    <div class="section-label" style="margin-top:14px">BEHAVIORAL STATS</div>
+                    <div class="behav-stats" id="behav-stats"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TRANSACTIONS -->
+              <div class="tab-pane" id="pane-transactions">
+                <div class="section-label">TRANSACTION HISTORY</div>
+                <div class="txn-stats-row" id="txn-stats"></div>
+                <div id="txn-list"></div>
+              </div>
+
+              <!-- IMAGE AI -->
+              <div class="tab-pane" id="pane-image">
+                <div class="section-label">GEMINI MULTIMODAL VERIFICATION</div>
+                <div class="image-grid">
+                  <div>
+                    <div class="section-label">UPLOAD DAMAGE PHOTO</div>
+                    <div class="upload-zone" onclick="document.getElementById('img-file').click()">
+                      <div style="font-size:28px;margin-bottom:8px">📷</div>
+                      <p>Click to upload damage photo</p>
+                      <small>PNG, JPG · Gemini will verify against story</small>
+                      <img id="img-preview" />
+                    </div>
+                    <input type="file" id="img-file" accept="image/*" style="display:none"
+                      onchange="App.handleImage(this)" />
+                  </div>
+                  <div>
+                    <div class="section-label">CLAIMANT'S STORY</div>
+                    <textarea class="story-input" id="story-input"
+                      placeholder="Claimant's description of the incident..."></textarea>
+                    <button class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center"
+                      onclick="App.verifyImage()">
+                      🔮 Verify with Gemini AI
+                    </button>
+                  </div>
+                </div>
+                <div class="gemini-result" id="img-result">
+                  <div class="gemini-loading" id="img-loading">
+                    <div class="spinner"></div>
+                    <span style="color:var(--t2)">Gemini is analyzing...</span>
+                  </div>
+                  <div class="result-card" id="img-result-card">
+                    <div class="section-label">ANALYSIS RESULT</div>
+                    <div class="match-bar-row">
+                      <span style="font-size:12px;color:var(--t2);width:90px;flex-shrink:0">Image Match</span>
+                      <div class="match-bar-track">
+                        <div class="match-bar-fill" id="match-fill" style="width:0%"></div>
+                      </div>
+                      <span id="match-val"
+                        style="font-size:13px;font-weight:700;font-family:var(--mono);width:36px">0%</span>
+                    </div>
+                    <div class="section-label">FLAGS</div>
+                    <div id="img-flags"></div>
+                    <div class="verdict-text" id="img-verdict"></div>
+                    <button class="btn btn-primary"
+                      style="margin-top:16px;width:100%;font-size:12px;background:linear-gradient(135deg,#b366ff 0%,#7a00ff 100%);box-shadow:0 4px 14px rgba(179,102,255,0.3)"
+                      onclick="document.querySelector('[data-tab=\'report\']').click(); App.generateReport();">📄
+                      Explore Detailed AI Report</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- REPORT -->
+              <div class="tab-pane" id="pane-report">
+                <div class="report-top">
+                  <div class="report-meta">
+                    <h3>AI Investigation Report</h3>
+                    <p>Powered by Gemini LLM + 3-model ensemble · Professional case summary</p>
+                  </div>
+                  <button class="btn btn-primary" onclick="App.generateReport()">✨ Generate Report</button>
+                </div>
+                <div class="report-box report-placeholder" id="report-box">
+                  Click Generate Report to produce the AI investigation summary.
+                </div>
+                <div class="report-actions">
+                  <button class="btn btn-ghost btn-sm" onclick="App.copyReport()">📋 Copy</button>
+                  <button class="btn btn-ghost btn-sm" onclick="App.printReport()">🖨️ Print</button>
+                </div>
+              </div>
+
+            </div><!-- end tab-content -->
+          </div><!-- end claim-detail -->
+        </div><!-- end detail-panel wrapper -->
+      </div><!-- end dashboard view -->
+
+      <!-- ── New Claim View ──────────────────────── -->
+      <div class="view" id="view-new-claim">
+        <div class="form-wrap" style="max-width:700px;margin:0 auto;width:100%">
+          <div class="form-title">New Claim</div>
+          <div class="form-subtitle">Fill in claim details for ML analysis</div>
+
+          <div style="display:flex;flex-direction:column;gap:40px">
+
+            <!-- SECTION 1 -->
+            <div>
+              <div class="section-label" style="margin-bottom:20px;letter-spacing:0.05em">CLAIMANT</div>
+              <div class="form-grid">
+                <div class="form-group full"><label class="form-label">CLAIMANT NAME</label><input class="form-input"
+                    id="nc-name" placeholder="Full name" /></div>
+                <div class="form-group"><label class="form-label">AGE</label><input class="form-input" type="number"
+                    id="nc-age" placeholder="e.g. 34" /></div>
+                <div class="form-group"><label class="form-label">POLICY NUMBER</label><input class="form-input"
+                    id="nc-policy" placeholder="POL-XXXXXX" /></div>
+                <div class="form-group full"><label class="form-label">OCCUPATION</label><input class="form-input"
+                    id="nc-occupation" placeholder="e.g. Software Engineer" /></div>
+              </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div>
+              <div class="section-label" style="margin-bottom:20px;letter-spacing:0.05em">INCIDENT</div>
+              <div class="form-grid">
+                <div class="form-group full"><label class="form-label">INCIDENT DATE</label><input class="form-input"
+                    type="date" id="nc-date" /></div>
+                <div class="form-group full">
+                  <label class="form-label">INCIDENT TYPE</label>
+                  <select class="form-input" id="nc-incident">
+                    <option>Multi-vehicle Collision</option>
+                    <option>Single Vehicle Collision</option>
+                    <option>Vehicle Theft</option>
+                    <option>Parked Car</option>
+                  </select>
+                </div>
+                <div class="form-group full"><label class="form-label">LOCATION</label><input class="form-input"
+                    id="nc-location" placeholder="City or Zip" /></div>
+                <div class="form-group">
+                  <label class="form-label">INCIDENT SEVERITY</label>
+                  <select class="form-input" id="nc-severity">
+                    <option>Minor Damage</option>
+                    <option>Major Damage</option>
+                    <option>Total Loss</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label">CLAIM AMOUNT (₹)</label><input class="form-input"
+                    type="number" id="nc-amount" placeholder="e.g. 150000" /></div>
+                <div class="form-group"><label class="form-label">VEHICLE INFO</label><input class="form-input"
+                    id="nc-vehicle" placeholder="Make and Model" /></div>
+                <div class="form-group">
+                  <label class="form-label">POLICE REPORT FILED?</label>
+                  <select class="form-input" id="nc-police">
+                    <option value="YES">Yes</option>
+                    <option value="NO">No</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label">INCIDENT HOUR (0–23)</label><input class="form-input"
+                    type="number" id="nc-hour" min="0" max="23" placeholder="e.g. 2" /></div>
+                <div class="form-group"><label class="form-label">PRIOR CLAIMS</label><input class="form-input"
+                    type="number" id="nc-prior" min="0" placeholder="e.g. 0" /></div>
+                <div class="form-group"><label class="form-label">MONTHS AS CUSTOMER</label><input class="form-input"
+                    type="number" id="nc-months" min="1" placeholder="e.g. 24" /></div>
+                <div class="form-group"><label class="form-label">BODILY INJURIES</label><input class="form-input"
+                    type="number" id="nc-injuries" min="0" max="6" placeholder="0–6" /></div>
+              </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div>
+              <div class="section-label" style="margin-bottom:20px;letter-spacing:0.05em">STORY VERIFICATION</div>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
+                <textarea class="story-input" id="nc-story" placeholder="Describe the incident..."></textarea>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <button id="mic-btn" class="btn btn-outline-indigo btn-sm" style="border-radius:24px;padding:6px 16px"
+                    onclick="App.toggleSpeech()">
+                    <i data-lucide="mic" style="width:14px;height:14px"></i> Voice
+                  </button>
+                  <span style="font-size:12px;color:var(--text-secondary);font-style:italic">or speak your
+                    incident</span>
+                </div>
+              </div>
+
+              <div class="upload-zone" id="nc-upload-zone" onclick="document.getElementById('nc-img-file').click()">
+                <div style="margin-bottom:8px;color:var(--text-secondary)"><i data-lucide="image"
+                    style="width:24px;height:24px"></i></div>
+                <p style="color:var(--text-primary);font-size:14px;font-weight:400">Click to upload damage photo</p>
+                <small style="color:var(--text-secondary)">PNG, JPG (Optional)</small>
+                <img id="nc-img-preview"
+                  style="display:none;max-width:100%;max-height:140px;margin-top:16px;border-radius:8px;object-fit:cover;border:1px solid var(--bg-border)" />
+              </div>
+              <input type="file" id="nc-img-file" accept="image/*" style="display:none"
+                onchange="App.handleNewClaimImage(this)" />
+            </div>
+
+            <div style="margin-top:20px">
+              <button class="btn btn-primary" id="analyze-btn" onclick="App.submitClaim()">Submit Claim for
+                Analysis</button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Live Monitoring View ──────────────────── -->
+      <div class="view" id="view-live-monitoring">
+        <div
+          style="max-width:1000px;margin:0 auto;width:100%;height:100%;display:flex;flex-direction:column;font-family:var(--font-mono)">
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+            <div>
+              <div style="font-size:16px;color:var(--text-primary);font-weight:500;margin-bottom:4px">Live Event Stream
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary)">Listening for incoming telemetry...</div>
+            </div>
+            <div style="display:flex;gap:12px;font-size:12px">
+              <span style="color:var(--text-primary);cursor:pointer;opacity:0.6">All</span>
+              <span style="color:var(--danger);cursor:pointer">High Risk</span>
+              <span style="color:var(--warning);cursor:pointer">Medium</span>
+              <span style="color:var(--success);cursor:pointer">Low</span>
+            </div>
+          </div>
+
+          <div
+            style="flex:1;background:var(--bg-base);border:1px solid var(--bg-border);border-radius:8px;padding:24px;overflow-y:auto">
+            <div id="live-stream-feed" style="font-size:13px;line-height:2.2;color:var(--text-secondary)">
+              <div style="display:flex;gap:16px;margin-bottom:8px">
+                <span style="color:var(--text-muted)">[SYSTEM]</span>
+                <span style="color:var(--success)">Socket connection established. Awaiting events.</span>
+              </div>
+              <!-- JS interval will inject rows here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Analytics View ─────────────────────── -->
+      <div class="view" id="view-analytics"
+        style="padding:32px;overflow-y:auto;max-width:1200px;margin:0 auto;width:100%">
+        <div class="form-title" style="margin-bottom:32px">Platform Analytics</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;height:350px;margin-bottom:24px">
+          <div class="chart-card" style="display:flex;flex-direction:column">
+            <div class="section-label" style="margin-bottom:16px">RISK DISTRIBUTION</div>
+            <div style="flex:1;position:relative"><canvas id="chart-dist"></canvas></div>
+          </div>
+          <div class="chart-card" style="display:flex;flex-direction:column">
+            <div class="section-label" style="margin-bottom:16px">FRAUD SCORE DISTRIBUTION</div>
+            <div style="flex:1;position:relative"><canvas id="chart-scores"></canvas></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;height:350px;padding-bottom:40px">
+          <div class="chart-card" style="display:flex;flex-direction:column">
+            <div class="section-label" style="margin-bottom:16px">INCIDENT TYPE BREAKDOWN</div>
+            <div style="flex:1;position:relative"><canvas id="chart-types"></canvas></div>
+          </div>
+          <div class="chart-card" style="display:flex;flex-direction:column">
+            <div class="section-label" style="margin-bottom:16px">MONTHLY CLAIMS VOLUME</div>
+            <div style="flex:1;position:relative"><canvas id="chart-hours"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+    </main><!-- end main -->
+  </div><!-- end app -->
+
+  <!-- ── Result Modal ──────────────────────────── -->
+  <div id="result-modal" class="modal-backdrop">
+    <div class="modal-content" id="modal-card">
+      <button class="modal-close" onclick="App.closeModal()">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="/js/data.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+
+</html>
